@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>כדורגל ראשים</title>
-<style>html,body{height:100%;margin:0}body{display:grid;place-items:center;background:#4b1d52;color:#fff4dc;font:700 20px/1.5 Arial,sans-serif;text-align:center;padding:24px;box-sizing:border-box}</style></head>
-<body><p id="m">המשחק נטען…</p>
-<script>(async()=>{const say=t=>document.getElementById('m').textContent=t;
-const k=location.hash.slice(1).split('-')[0];if(!k)return say('כדי לשחק צריך את הקישור המלא. בקשו אותו ממי ששלח לכם.');
-let d;try{const r=await fetch('game.bin',{cache:'no-cache'});if(!r.ok)throw 0;d=await r.arrayBuffer()}catch(e){return say('הטעינה נכשלה. בדקו את החיבור ורעננו את הדף.')}
-let h;try{const s=crypto.subtle,b=await s.digest('SHA-256',new TextEncoder().encode(k)),c=await s.importKey('raw',b,'AES-GCM',false,['decrypt']);h=new TextDecoder().decode(await s.decrypt({name:'AES-GCM',iv:d.slice(0,12)},c,d.slice(12)))}catch(e){return say('הקישור לא מלא או השתנה. בקשו אותו שוב.')}
-document.open();document.write(h);document.close()})()</script></body></html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-512.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="כדורגל ראשים"><meta name="theme-color" content="#2c1156"><title>כדורגל ראשים</title>
+<style>html,body{height:100%;margin:0}body{display:grid;place-content:center;justify-items:center;gap:16px;background:#4b1d52;color:#fff4dc;font:700 20px/1.5 Arial,sans-serif;text-align:center;padding:24px;box-sizing:border-box}p{margin:0;max-width:340px}form{display:grid;gap:10px;width:min(320px,86vw)}form[hidden]{display:none}input,button{font:inherit;font-size:17px;border:0;border-radius:14px;padding:13px;min-width:0}button{background:#ffd23f;color:#2a1530}</style></head>
+<body><p id="m">המשחק נטען…</p><form id="f" hidden><input id="i" dir="ltr" aria-label="הקישור המלא" placeholder="להדביק כאן את הקישור" autocomplete="off"><button>כניסה למשחק</button></form>
+<script>(async()=>{const el=i=>document.getElementById(i),say=(t,ask)=>{el('m').textContent=t;el('f').hidden=!ask};
+let saved='';try{saved=localStorage.getItem('hs-key')||''}catch(e){}
+const open=async(k,kept)=>{let d;try{const r=await fetch('game.bin',{cache:'no-cache'});if(!r.ok)throw 0;d=await r.arrayBuffer()}catch(e){return say('הטעינה נכשלה. בדקו את החיבור ורעננו את הדף.')}
+let h;try{const s=crypto.subtle,b=await s.digest('SHA-256',new TextEncoder().encode(k)),c=await s.importKey('raw',b,'AES-GCM',false,['decrypt']);h=new TextDecoder().decode(await s.decrypt({name:'AES-GCM',iv:d.slice(0,12)},c,d.slice(12)))}catch(e){return say(kept?'כדי לשחק צריך את הקישור המלא.':'הקישור לא מלא או השתנה. בקשו אותו שוב.',true)}
+try{localStorage.setItem('hs-key',k)}catch(e){}if(location.hash.slice(1).split('-')[0]!=k)history.replaceState(null,'','#'+k);document.open();document.write(h);document.close()};
+el('f').onsubmit=e=>{e.preventDefault();const k=el('i').value.trim().split('#').pop().split('-')[0];if(k){say('המשחק נטען…');open(k)}};
+const k=location.hash.slice(1).split('-')[0];if(k)open(k);else if(saved)open(saved,true);else say('כדי לשחק צריך את הקישור המלא. בקשו אותו ממי ששלח לכם, או הדביקו אותו כאן.',true)})()</script></body></html>
