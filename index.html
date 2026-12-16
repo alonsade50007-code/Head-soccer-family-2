@@ -3,7 +3,7 @@
 <style>html,body{height:100%;margin:0}body{display:grid;place-items:center;background:#4b1d52;color:#fff4dc;font:700 20px/1.5 Arial,sans-serif;text-align:center;padding:24px;box-sizing:border-box}</style></head>
 <body><p id="m">המשחק נטען…</p>
 <script>(async()=>{const say=t=>document.getElementById('m').textContent=t;
-const k=location.hash.slice(1);if(!k)return say('כדי לשחק צריך את הקישור המלא. בקשו אותו ממי ששלח לכם.');
+const k=location.hash.slice(1).split('-')[0];if(!k)return say('כדי לשחק צריך את הקישור המלא. בקשו אותו ממי ששלח לכם.');
 let d;try{const r=await fetch('game.bin',{cache:'no-cache'});if(!r.ok)throw 0;d=await r.arrayBuffer()}catch(e){return say('הטעינה נכשלה. בדקו את החיבור ורעננו את הדף.')}
 let h;try{const s=crypto.subtle,b=await s.digest('SHA-256',new TextEncoder().encode(k)),c=await s.importKey('raw',b,'AES-GCM',false,['decrypt']);h=new TextDecoder().decode(await s.decrypt({name:'AES-GCM',iv:d.slice(0,12)},c,d.slice(12)))}catch(e){return say('הקישור לא מלא או השתנה. בקשו אותו שוב.')}
 document.open();document.write(h);document.close()})()</script></body></html>
